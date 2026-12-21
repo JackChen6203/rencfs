@@ -66,7 +66,15 @@ Recorded for this implementation:
 - Live smoke runs cover file creation, write/read, case-insensitive read, rename, read after rename, and delete.
 - Documentation lists the current Windows limitations and the bindings-license checkpoint.
 
-Still to validate are remount persistence, write rejection on a read-only mount, Linux compatibility after the shared filesystem changes, and behavior in Explorer and applications that depend on Windows-specific semantics. Windows CI should install or otherwise provide WinFsp and the Windows SDK before building. A successful compile and focused smoke run do not establish broad compatibility.
+To test persistence and read-only enforcement with WinFsp installed, leave drive `R:` unused and run:
+
+```powershell
+cargo test --test windows_remount -- --ignored --nocapture
+```
+
+The test uses a temporary backing directory. It writes, syncs and renames a file, remounts read-only to check that create, overwrite, rename and delete are denied, then remounts writable to verify the contents and delete the file.
+
+Still to validate are Linux compatibility after the shared filesystem changes, and behavior in Explorer and applications that depend on Windows-specific semantics. Windows CI should install or otherwise provide WinFsp and the Windows SDK before building. A successful compile and focused smoke run do not establish broad compatibility.
 
 ## Licensing and attribution
 

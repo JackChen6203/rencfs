@@ -9,12 +9,13 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Install WinFsp and Rust
         run: |
           choco install winfsp -y --no-progress
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          rustup toolchain install nightly --profile minimal
+          rustup toolchain install nightly --profile minimal --component rustfmt
+      - run: rustfmt +nightly --edition 2021 --check tests/windows_remount.rs
       - run: cargo +nightly test --locked --test windows_remount -- --ignored --nocapture
